@@ -1,6 +1,8 @@
 import { useState } from "react"
 import styles from "./FileExplorer.module.css"
 
+// From GFE. Get data from GFE
+
 export default function FileExplorer({ data }) {
 
     return (

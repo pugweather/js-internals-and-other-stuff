@@ -30,7 +30,7 @@ import JobBoard from "./builds/job-board/JobBoard"
 export default function App() {
 
   return (
-    <div className="page">
+    <div style={{display: "flex", justifyContent: "center"}}>
       <JobBoard />
     </div>
     // <ContextReducer>

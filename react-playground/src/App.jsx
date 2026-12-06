@@ -24,14 +24,15 @@
 // import Todo from "./builds/todo/Todo.jsx"
 // import StarRating from "./builds/star-rating/StarRating.jsx"
 // import NestedCheckboxes from "./builds/nested-checkboxes/NestedCheckboxes.jsx"
-import JobBoard from "./builds/job-board/JobBoard"
+// import JobBoard from "./builds/job-board/JobBoard"
+import OptimisticTodo from "./builds/optimistic-update/OptimisticTodo.jsx"
 
 // Swap the import above to work on a different question.
 export default function App() {
 
   return (
-    <div style={{display: "flex", justifyContent: "center"}}>
-      <JobBoard />
+    <div className="page">
+      <OptimisticTodo />
     </div>
     // <ContextReducer>
     //     <Child />

@@ -89,4 +89,3 @@ const MovieList = [
 ];
 
 export { UserList, MovieList };
-export default UserList;

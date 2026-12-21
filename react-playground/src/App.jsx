@@ -25,14 +25,30 @@
 // import StarRating from "./builds/star-rating/StarRating.jsx"
 // import NestedCheckboxes from "./builds/nested-checkboxes/NestedCheckboxes.jsx"
 // import JobBoard from "./builds/job-board/JobBoard"
-import OptimisticTodo from "./builds/optimistic-update/OptimisticTodo.jsx"
+// import OptimisticTodo from "./builds/optimistic-update/OptimisticTodo.jsx"
+import Autocomplete from "./system-design/autocomplete/Autocomplete.jsx"
+
+const FETCH_LIMIT = 10
 
 // Swap the import above to work on a different question.
 export default function App() {
 
+  async function getSuggestions(query, limit) {
+    try {
+      const response = await fetch(`https://dummyjson.com/products/search??limit=${limit}&q=${query}`)
+      if (!response.ok) {
+        throw new Error("Fetch failed")
+      }
+      const data = await response.json()
+      return data
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
   return (
     <div className="page">
-      <OptimisticTodo />
+      <Autocomplete getData={getSuggestions} limit={FETCH_LIMIT} />
     </div>
     // <ContextReducer>
     //     <Child />

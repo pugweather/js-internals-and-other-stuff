@@ -2,30 +2,20 @@ import { useState, useEffect } from "react"
 import useAutocomplete from "./useAutocomplete"
 import styles from "./Autocomplete.module.css"
 
-export default function Autocomplete({ getData, limit }) {
+export default function Autocomplete({ getData, limit, maxCacheSize }) {
 
-    const [data, setData] = useState(null)
+    const {query, setQuery, results} = useAutocomplete(getData, limit, maxCacheSize)
 
-    const {debouncedQuery, setQuery} = useAutocomplete()
-
-    const showDropdown = debouncedQuery.trim().length > 0
-
-    useEffect(() => {
-        async function getDataWrapper() {
-            const data = await getData(debouncedQuery, limit)
-            return data
-        }
-        getDataWrapper().then(d => setData(d.products))
-    }, [debouncedQuery])
+    const showDropdown = query.trim().length > 0 && results.length > 0
 
     return (
         <div>
             <div className={styles.wrapper}>
-                <input type="text" onChange={(e) => setQuery(e.target.value)} />
+                <input type="text" onChange={(e) => setQuery(e.target.value)} value={query} autoFocus />
                 {
                     showDropdown && (
                         <ul className={styles.resultsWrapper}>
-                            {data?.map(x => <li key={x.id} className={styles.resultItem}>{x.title}</li>)}
+                            {results?.map(x => <li key={x.id} className={styles.resultItem}>{x.title}</li>)}
                         </ul>  
                     )
                 }

@@ -29,26 +29,28 @@
 import Autocomplete from "./system-design/autocomplete/Autocomplete.jsx"
 
 const FETCH_LIMIT = 10
+const MAX_CACHE_SIZE = 5
 
 // Swap the import above to work on a different question.
 export default function App() {
 
-  async function getSuggestions(query, limit) {
+  async function getSuggestions(query, limit, signal) {
     try {
-      const response = await fetch(`https://dummyjson.com/products/search??limit=${limit}&q=${query}`)
+      const response = await fetch(`https://dummyjson.com/products/search?limit=${limit}&q=${query}`, { signal })
       if (!response.ok) {
         throw new Error("Fetch failed")
       }
       const data = await response.json()
       return data
     } catch (err) {
+      if (err.name === "AbortError") return
       console.log(err)
     }
   }
 
   return (
     <div className="page">
-      <Autocomplete getData={getSuggestions} limit={FETCH_LIMIT} />
+      <Autocomplete getData={getSuggestions} limit={FETCH_LIMIT} maxCacheSize={MAX_CACHE_SIZE} />
     </div>
     // <ContextReducer>
     //     <Child />

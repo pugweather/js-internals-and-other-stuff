@@ -29,12 +29,14 @@
 import Autocomplete from "./system-design/autocomplete/Autocomplete.jsx"
 
 const FETCH_LIMIT = 10
-const MAX_CACHE_SIZE = 5
+const MAX_CACHE_SIZE = 50
+const MIN_CHARS = 3
+
 
 // Swap the import above to work on a different question.
 export default function App() {
 
-  async function getSuggestions(query, limit, signal) {
+  async function getSuggestions(query, limit, signal, minChars) {
     try {
       const response = await fetch(`https://dummyjson.com/products/search?limit=${limit}&q=${query}`, { signal })
       if (!response.ok) {
@@ -48,9 +50,13 @@ export default function App() {
     }
   }
 
+  function renderListItem(item) {
+    return <span>{item.title}</span>
+  }
+ 
   return (
     <div className="page">
-      <Autocomplete getData={getSuggestions} limit={FETCH_LIMIT} maxCacheSize={MAX_CACHE_SIZE} />
+      <Autocomplete getData={getSuggestions} limit={FETCH_LIMIT} maxCacheSize={MAX_CACHE_SIZE} renderListItem={renderListItem} minChars={MIN_CHARS} />
     </div>
     // <ContextReducer>
     //     <Child />
